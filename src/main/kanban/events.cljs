@@ -30,14 +30,19 @@
 (re-frame/reg-event-db
   :task/add
   (fn [db [_ column-id task-data]]
-    (let [task-id (str "task-" (System/currentTimeMillis))
+    (let [task-id (str "task-" (js/Date.now))
           new-task (assoc task-data :id task-id :column column-id)]
       (assoc-in db [:tasks task-id] new-task))))
 
 (re-frame/reg-event-db
   :task/move
-  (fn [db [_ source-col-id dest-col-id source-index dest-index task-id]]
-    (assoc-in db [:tasks task-id :column] dest-col-id)))
+  (fn [db [_ & args]]
+    (let [[task-id dest-col-id] (if (= 2 (count args))
+                                  args
+                                  [(last args) (second args)])]
+      (if (and task-id dest-col-id)
+        (assoc-in db [:tasks task-id :column] dest-col-id)
+        db))))
 
 (re-frame/reg-event-db
   :ui/select-task

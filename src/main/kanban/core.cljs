@@ -1,5 +1,5 @@
 (ns kanban.core
-  (:require [reagent.core :as reagent]
+  (:require [reagent.dom :as rdom]
             [re-frame.core :as re-frame]
             [kanban.events]
             [kanban.subs]
@@ -14,15 +14,14 @@
 
 (defn ^:dev/before-load stop
   "Cleanup before hot reload"
-  []
-  (js/console.log "App stopping..."))
+  [])
 
 (defn ^:dev/after-load start
   "Initialize app after hot reload or first load"
   []
   (re-frame/dispatch-sync [:app/initialize])
-  (reagent/render [root-component]
-                  (.getElementById js/document "app"))
+  (rdom/render [root-component]
+               (.getElementById js/document "app"))
   (js/console.log "App started!"))
 
 ;; Initial load
