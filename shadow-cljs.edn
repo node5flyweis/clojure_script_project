@@ -1,0 +1,34 @@
+{:source-paths ["src/main"]
+ :dependencies [[reagent "1.2.0"]
+                [re-frame "1.4.2"]]
+ :builds
+ {:app
+  {:target :browser
+   :output-dir "public/js"
+   :asset-path "/js"
+   :modules {:main {:entries [kanban.core]}}
+   :js-options
+   {:resolve {"react" {:target :npm
+                       :package "react"}
+             "react-dom" {:target :npm
+                          :package "react-dom"}
+             "react-beautiful-dnd" {:target :npm
+                                    :package "react-beautiful-dnd"}}}
+   :devtools
+   {:http-root "public"
+    :http-port 8020
+    :browser-repl true}}
+  :release
+  {:target :browser
+   :output-dir "public/js"
+   :asset-path "/js"
+   :modules {:main {:entries [kanban.core]}}
+   :js-options
+   {:resolve {"react" {:target :npm
+                       :package "react"}
+             "react-dom" {:target :npm
+                          :package "react-dom"}
+             "react-beautiful-dnd" {:target :npm
+                                    :package "react-beautiful-dnd"}}
+    :optimize-constants true}
+   :release true}}}
